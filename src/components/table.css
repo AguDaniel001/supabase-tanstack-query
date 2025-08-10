@@ -13,7 +13,7 @@ table tr:nth-child(even){background-color: #323232;}
 
 table tr:hover {background-color: #404040;}
 
-table th {
+table th, tfoot td {
   padding-top: 12px;
   padding-bottom: 12px;
   text-align: center;

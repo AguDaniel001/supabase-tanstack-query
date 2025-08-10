@@ -8,24 +8,18 @@ export const BasicTable = () => {
   const columns = useMemo (() => COLUMNS, [] )
   const data = useMemo (() => MOCK_DATA, [] )
 
+  // useTable Hook
   const {
     getTableProps, 
     getTableBodyProps, 
-    headerGroups, 
+    headerGroups,
+    footerGroups, 
     rows, 
     prepareRow,
   } = useTable({
     columns,
     data,
   })
-
-  // const {
-  //   getTableProps, 
-  //   getTableBodyProps, 
-  //   headerGroups, 
-  //   rows, 
-  //   prepareRow,
-  // } = tableInstance
 
   return (
     <table {...getTableProps()}>
@@ -55,8 +49,24 @@ export const BasicTable = () => {
             )
           })
         }
-         
       </tbody>
+      <tfoot>
+        {
+          footerGroups.map(footerGroup => (
+            <tr {...footerGroup.getFooterGroupProps()}>
+              {
+                footerGroup.headers.map(column => (
+                  <td {...column.getFooterProps}>
+                    {
+                      column.render('Footer')
+                    }
+                  </td>
+                ))
+              }
+            </tr>
+          ))
+        }
+      </tfoot>
     </table>
   )
 }

@@ -11,6 +11,8 @@ import ChatBotV2 from './components/ChatBotV2';
 import { BasicTable } from './components/BasicTable';
 import './components/table.css'
 import { SortingTable } from './components/SortingTable';
+import { FilteringTable } from './components/FilteringTable';
+import { ColumnFilter } from './components/ColumnFilter';
 
 // const queryClient = new QueryClient(); 
 
@@ -69,13 +71,15 @@ function App() {
                 </li>
               </ul>
             </nav>
-            <SortingTable />
+            {/* <SortingTable /> */}
+            <FilteringTable />
+            {/* <ColumnFilter /> */}
             <Routes>
               <Route path='/signup' element={<Signup />} />
               <Route path='/' element={<Login setToken = {setToken} />} />
               <Route path='/homepage'element={token ? <Homepage /> : <Navigate to="/" replace />}/>
               <Route path='/logout' element={<Logout />} />
-              <Route path='/tables' element={<BasicTable />} />
+              {/* <Route path='/tables' element={<BasicTable />} /> */}
               <Route path='/leads' element={<Leads />} />
               <Route path='/chatSession' element={<ChatSession />} />
             </Routes>

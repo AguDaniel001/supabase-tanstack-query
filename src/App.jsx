@@ -8,6 +8,8 @@ import ChatBot from './components/ChatBot';
 import ChatSession from './pages/ChatSession';
 import ChatComponent from './components/ChatComponent';
 import ChatBotV2 from './components/ChatBotV2';
+import { BasicTable } from './components/BasicTable';
+import './components/table.css'
 
 // const queryClient = new QueryClient(); 
 
@@ -44,7 +46,7 @@ function App() {
             <h2>Supabase Auth with React Query</h2>
 
             <nav>
-              <ul>
+              <ul className='flex'>
                 <li>
                   <Link to='/signup'>SignUp</Link>
                 </li>
@@ -53,6 +55,9 @@ function App() {
                 </li>
                 <li>
                   <Link to='/leads'>Leads</Link>
+                </li>
+                <li>
+                  <Link to='/tables'>Tables</Link>
                 </li>
                 <li>
                   <Link to='/chatSession'>Chat Session</Link>
@@ -67,6 +72,7 @@ function App() {
               <Route path='/' element={<Login setToken = {setToken} />} />
               <Route path='/homepage'element={token ? <Homepage /> : <Navigate to="/" replace />}/>
               <Route path='/logout' element={<Logout />} />
+              <Route path='/tables' element={<BasicTable />} />
               <Route path='/leads' element={<Leads />} />
               <Route path='/chatSession' element={<ChatSession />} />
             </Routes>

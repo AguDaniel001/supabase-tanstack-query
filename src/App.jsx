@@ -10,6 +10,7 @@ import ChatComponent from './components/ChatComponent';
 import ChatBotV2 from './components/ChatBotV2';
 import { BasicTable } from './components/BasicTable';
 import './components/table.css'
+import { SortingTable } from './components/SortingTable';
 
 // const queryClient = new QueryClient(); 
 
@@ -43,6 +44,7 @@ function App() {
             {/* <ChatBot /> */}
             {/* <ChatComponent /> */}
             <ChatBotV2 />
+            
             <h2>Supabase Auth with React Query</h2>
 
             <nav>
@@ -67,6 +69,7 @@ function App() {
                 </li>
               </ul>
             </nav>
+            <SortingTable />
             <Routes>
               <Route path='/signup' element={<Signup />} />
               <Route path='/' element={<Login setToken = {setToken} />} />

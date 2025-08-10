@@ -4,8 +4,20 @@ import { BrowserRouter as Router, Route, Routes, Link, Navigate } from 'react-ro
 import React, {useEffect, useState} from 'react';
 import { ToastContainer } from "react-toastify";
 import { Signup, Login, Logout, Leads, Homepage } from "./pages"
+import ChatBot from './components/ChatBot';
+import ChatSession from './pages/ChatSession';
+import ChatComponent from './components/ChatComponent';
+import ChatBotV2 from './components/ChatBotV2';
 
-const queryClient = new QueryClient();  
+// const queryClient = new QueryClient(); 
+
+        const queryClient = new QueryClient({
+          defaultOptions: {
+            queries: {
+              staleTime: Infinity,
+            },
+          },
+        });
 function App() {
  
    const [token, setToken] = useState(false);
@@ -26,6 +38,9 @@ function App() {
         <Router>
           <div>
             <ToastContainer />
+            {/* <ChatBot /> */}
+            {/* <ChatComponent /> */}
+            <ChatBotV2 />
             <h2>Supabase Auth with React Query</h2>
 
             <nav>
@@ -40,6 +55,9 @@ function App() {
                   <Link to='/leads'>Leads</Link>
                 </li>
                 <li>
+                  <Link to='/chatSession'>Chat Session</Link>
+                </li>
+                <li>
                   <Link to='/homepage'>Home</Link>
                 </li>
               </ul>
@@ -50,6 +68,7 @@ function App() {
               <Route path='/homepage'element={token ? <Homepage /> : <Navigate to="/" replace />}/>
               <Route path='/logout' element={<Logout />} />
               <Route path='/leads' element={<Leads />} />
+              <Route path='/chatSession' element={<ChatSession />} />
             </Routes>
           </div>
         </Router>
